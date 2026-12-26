@@ -1,0 +1,8 @@
+duckdb==1.4.5
+google-auth==2.62.2
+gspread==6.2.1
+pandas==3.1.1
+pyarrow==26.0.1
+pytest==9.2.0
+PyYAML==6.0.3
+requests==2.34.2

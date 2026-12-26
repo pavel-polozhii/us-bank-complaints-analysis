@@ -1,0 +1,80 @@
+# Every threshold and constant of the project. Code and SQL read them from here.
+# Mapping tables (product groups, themes, banks) live in tests/reference/, not here.
+
+source:
+  archive_url: "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
+  member: "complaints.csv"        # the one file inside the archive
+  # Our own program signature: the host answered 200 to it on 2026-11-11 and 403 to a browser one
+  # (Akamai). Never replace it with a browser user agent.
+  user_agent: "us-bank-complaints-analysis/0.1 (+https://github.com/pavel-polozhii)"
+  description: "CFPB Consumer Complaint Database, https://www.consumerfinance.gov/data-research/consumer-complaints/"
+
+download:
+  raw_dir: "raw"                  # relative to the repo root
+  timeout_s: 60
+  chunk_bytes: 8388608            # 8 MiB per read while streaming
+  retries: 3                      # on a block, a server error, a network error or an archive changed mid-download
+  retry_pause_s: 300              # 5 minutes between attempts
+
+period:
+  first_month: "2020-01"          # plan: 2020 on (one answer vocabulary, one rename, Truist with predecessors)
+
+months:                           # ages are counted from the snapshot day (Last-Modified, UTC), never the run day
+  closed_after_days: 100          # in progress <= 0.18% from 100 days on (docs/data-notes.md)
+  complete_after_days: 30         # complaints arrive late: the last two weeks are incomplete
+  now_months: 12                  # "now" = the last 12 closed months
+
+compare:
+  min_cell_n: 30                  # a cell with fewer comparable complaints gives no expected share
+  not_compared_groups: ["Credit reporting", "Debt collection"]   # the bank is a data supplier / collector there
+
+spikes:                           # days left out of the comparisons (still counted in volumes); docs/data-notes.md
+  excluded:
+    - {bank: "PNC", from: "2020-04-01", to: "2020-08-31"}          # plateau: the daily rule sees only some days
+    - {bank: "Wells Fargo", from: "2022-12-20", to: "2022-12-21"}
+    - {bank: "Wells Fargo", from: "2023-01-19", to: "2023-01-25"}
+    - {bank: "Wells Fargo", from: "2023-02-01", to: "2023-02-02"}
+    - {bank: "Capital One", from: "2025-01-17", to: "2025-01-18"}
+  find:                           # the weekly run reports new days by this rule; they are not excluded by themselves
+    window_days: 90               # median of the bank's daily counts over the days before (days without complaints = 0)
+    multiple: 5
+    min_complaints: 50
+
+checks:                           # the weekly run checks a new snapshot against the previous committed one (docs/refresh.md)
+  max_snapshot_age_days: 14       # Last-Modified older than this on the run day -> red
+  max_rows_drop_share: 0.01       # the database only grows (+0.12% a day, 2026-11-11 -> 2026-12-15): a bigger drop = a broken file
+  max_last_complaint_age_days: 7  # last complaint = snapshot day on both measured snapshots; a week for holidays
+  max_unmapped_share: 0.01        # of the last complete month; new sub-issues come by units, a renamed issue by hundreds
+
+refresh:
+  broken_dir: "tests/fixtures/broken"   # substituted snapshots for the button (tests/fixtures/make_broken.py)
+
+states:
+  keep: [AL, AK, AZ, AR, CA, CO, CT, DE, DC, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO,
+         MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV, WI, WY]
+
+prepare:
+  sheets_dir: "data/sheets"       # the five sheet tables, in git
+  unmapped_theme: "Unmapped"
+  columns: ["Date received", "Product", "Sub-product", "Issue", "Sub-issue", "Company public response", "Company",
+            "State", "ZIP code", "Tags", "Submitted via", "Date sent to company", "Company response to consumer",
+            "Timely response?", "Complaint ID"]
+  responses:
+    explanation: "Closed with explanation"
+    money: "Closed with monetary relief"
+    nonmoney: "Closed with non-monetary relief"
+    untimely: "Untimely response"
+    in_progress: "In progress"
+  late_value: "No"                # Timely response? = No
+  default_sub_product: "*"        # sub_product of a product's default row in product_groups.csv
+
+sheets:                           # the writer copied from rideshare (docs/write.md) reads these
+  chunk_bytes: 2000000            # Google's recommended payload per request
+  request_timeout_s: 180
+  quota_pause_s: 65               # Google allows 60 read requests per minute per user (429 above it)
+  stage_prefix: "_stage_"
+  tables: [by_bank, by_state, banks, cleaning_log, meta]   # tab order = this order
+  key_file: "~/.secrets/nyc-rideshare-sheets.json"   # local fallback; the same service account as the rideshare project
+  targets:                        # target -> environment variable holding that Google Sheet's id
+    test: "SHEET_ID_TEST"
+    live: "SHEET_ID_LIVE"

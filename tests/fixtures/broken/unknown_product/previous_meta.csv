@@ -1,0 +1,17 @@
+key,value
+run_id,20261111T000000Z
+source,"CFPB Consumer Complaint Database, https://www.consumerfinance.gov/data-research/consumer-complaints/"
+snapshot_url,https://files.consumerfinance.gov/ccdb/complaints.csv.zip
+snapshot_last_modified,"Wed, 11 Nov 2026 10:18:01 GMT"
+snapshot_etag,"""previous-of-unknown_product"""
+snapshot_size,164686
+snapshot_day,2026-11-11
+rows_in_snapshot,6743
+max_date_received,2026-11-06
+last_closed_month,2026-07
+last_complete_month,2026-09
+now_from,2025-08
+now_to,2026-07
+unmapped_last_complete_n,0
+kept_last_complete_n,58
+written_at,2026-11-11T00:00:00Z

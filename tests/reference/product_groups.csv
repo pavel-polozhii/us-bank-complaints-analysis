@@ -1,0 +1,19 @@
+product,sub_product,product_group,reason
+Checking or savings account,*,Checking and savings,default for this product: any sub-product not listed below
+Credit card,*,Credit card,default for this product: any sub-product not listed below
+Credit card or prepaid card,*,Prepaid card,default for this product: any sub-product not listed below
+Credit card or prepaid card,General-purpose credit card or charge card,Credit card,card sub-product of the pre-2023-08 combined product
+Credit card or prepaid card,Store credit card,Credit card,card sub-product of the pre-2023-08 combined product
+Credit reporting or other personal consumer reports,*,Credit reporting,default for this product: any sub-product not listed below
+"Credit reporting, credit repair services, or other personal consumer reports",*,Credit reporting,default for this product: any sub-product not listed below
+"Credit reporting, credit repair services, or other personal consumer reports",Credit repair services,Other,credit repair moved to 'Debt or credit management' in 2023-08; kept with it
+Debt collection,*,Debt collection,default for this product: any sub-product not listed below
+Debt or credit management,*,Other,default for this product: any sub-product not listed below
+"Money transfer, virtual currency, or money service",*,Money transfer,default for this product: any sub-product not listed below
+"Money transfer, virtual currency, or money service",Debt settlement,Other,debt settlement moved to 'Debt or credit management' in 2023-08; kept with it
+Mortgage,*,Mortgage,default for this product: any sub-product not listed below
+"Payday loan, title loan, or personal loan",*,Personal loan,default for this product: any sub-product not listed below
+"Payday loan, title loan, personal loan, or advance loan",*,Personal loan,default for this product: any sub-product not listed below
+Prepaid card,*,Prepaid card,default for this product: any sub-product not listed below
+Student loan,*,Student loan,default for this product: any sub-product not listed below
+Vehicle loan or lease,*,Vehicle loan,default for this product: any sub-product not listed below

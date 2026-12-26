@@ -1,0 +1,9 @@
+/raw/
+.venv/
+__pycache__/
+.pytest_cache/
+*.json.key
+secrets/
+.env
+us-bank-complaints-analysis-*.json
+*service-account*.json

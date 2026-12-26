@@ -1,0 +1,54 @@
+ok   first write: no warnings from the writer ([])
+ok   first write: draft tabs removed ([])
+ok   first write: by_bank size 40925x20 = 40925x20
+ok   first write: by_bank values equal the table
+ok   first write: by_state size 35596x13 = 35596x13
+ok   first write: by_state values equal the table
+ok   first write: banks size 17x5 = 17x5
+ok   first write: banks values equal the table
+ok   first write: cleaning_log size 181x13 = 181x13
+ok   first write: cleaning_log values equal the table
+ok   first write: meta size 17x2 = 17x2
+ok   first write: meta values equal the table
+ok   months stay text
+ok   periods (2024, now) stay text
+ok   repeat write: no warnings from the writer ([])
+ok   repeat write: draft tabs removed ([])
+ok   repeat write: by_bank size 40925x20 = 40925x20
+ok   repeat write: by_bank values equal the table
+ok   repeat write: by_state size 35596x13 = 35596x13
+ok   repeat write: by_state values equal the table
+ok   repeat write: banks size 17x5 = 17x5
+ok   repeat write: banks values equal the table
+ok   repeat write: cleaning_log size 181x13 = 181x13
+ok   repeat write: cleaning_log values equal the table
+ok   repeat write: meta size 17x2 = 17x2
+ok   repeat write: meta values equal the table
+ok   shorter write: no warnings from the writer ([])
+ok   shorter write: draft tabs removed ([])
+ok   shorter by_bank: by_bank size 101x20 = 101x20
+ok   shorter by_bank: by_bank values equal the table
+ok   shorter by_bank: by_state size 35596x13 = 35596x13
+ok   shorter by_bank: by_state values equal the table
+ok   shorter by_bank: banks size 17x5 = 17x5
+ok   shorter by_bank: banks values equal the table
+ok   shorter by_bank: cleaning_log size 181x13 = 181x13
+ok   shorter by_bank: cleaning_log values equal the table
+ok   shorter by_bank: meta size 17x2 = 17x2
+ok   shorter by_bank: meta values equal the table
+ok   a write failing midway raised WriteError
+ok   after the failed write the working tabs are unchanged
+ok   restore: no warnings from the writer ([])
+ok   restore: draft tabs removed ([])
+ok   restore: by_bank size 40925x20 = 40925x20
+ok   restore: by_bank values equal the table
+ok   restore: by_state size 35596x13 = 35596x13
+ok   restore: by_state values equal the table
+ok   restore: banks size 17x5 = 17x5
+ok   restore: banks values equal the table
+ok   restore: cleaning_log size 181x13 = 181x13
+ok   restore: cleaning_log values equal the table
+ok   restore: meta size 17x2 = 17x2
+ok   restore: meta values equal the table
+
+GREEN: 0 failures

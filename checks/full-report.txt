@@ -1,0 +1,12 @@
+ok   by_bank: 40924 rows
+ok   by_state: 35595 rows
+ok   banks: 16 rows
+ok   cleaning_log: 180 rows
+ok   meta: 16 rows
+
+snapshot Wed, 11 Nov 2026 10:18:01 GMT (day 2026-11-11), now = 2025-08 … 2026-07
+all banks, now: complaints 205087, closed 205068, monetary relief 21263 (10.4%), late 954 (0.5%)
+Capital One, credit cards, 2025: complaints 9923, closed 9923, monetary relief 1056 (10.6%), late 1 (0.0%)
+CA, all banks, now: complaints 31161, closed 31158, monetary relief 3946 (12.7%)
+
+GREEN: 0 differences

@@ -1,0 +1,23 @@
+name: probe
+
+# One-off measurement (checks/runner_probe.py): does the CFPB host answer a GitHub runner,
+# and do unzipping and reading the archive fit the runner's disk and memory? Button only; writes nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: df -h . && free -g && nproc
+      - run: /usr/bin/time -v python -m checks.runner_probe
