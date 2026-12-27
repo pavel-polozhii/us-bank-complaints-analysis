@@ -53,7 +53,8 @@ personal consumer reports` ends 2023-08-25, `Credit reporting or other personal 
 2023-08-25; `Payday loan, title loan, or personal loan` ends 2023-08-24, `Payday loan, title loan, personal
 loan, or advance loan` starts 2023-08-25; `Prepaid card` and `Debt or credit management` start 2023-08-25
 and 2023-08-29. Distinct pairs since 2020: product | sub-product 77, product | issue 212, product | issue |
-sub-issue 621. New issue `Debanking` under checking/savings since 2026-10-30 (4 complaints).
+sub-issue 621. New issue `Debanking` under checking/savings since 2026-10-30 (4 complaints); under credit cards it
+is absent from the 2026-11-11 snapshot and appears in later ones.
 
 ## Bank series
 

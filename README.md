@@ -6,7 +6,8 @@ Consumer Financial Protection Bureau, how does the bank close the complaint, and
 Google Sheet; a Tableau Public dashboard reads it.
 
 **Dashboard:** [US Bank Complaints on Tableau Public](https://public.tableau.com/app/profile/test7526/viz/USBankComplaints_17947034304970/Handling)
-(two tabs: Handling, and Disputes and delays). The data is the snapshot of 2026-11-11.
+(two tabs: Handling, and Disputes and delays). The findings below use the snapshot of 2026-11-11; the
+dashboard gives the date of its own snapshot under "Data as of".
 
 ## The question
 
@@ -40,7 +41,7 @@ what other banks do for complaints about the same product, the same issue and th
   expected share.
 - **Not compared:** credit reporting and debt collection (the bank is a data supplier or a collector there, and both
   carry waves of template complaints). They stay in the counts.
-- **Little data:** a share under 100 complaints is not shown; 100–299 is marked "low data".
+- **Little data:** a share under 100 complaints is not shown; 100–299 is marked "limited data" or "•".
 
 ## What was cleaned, and why
 
@@ -95,9 +96,8 @@ Every definition is in `docs/prepare.md`; every threshold in `config/settings.ya
 `tests/reference/`.
 
 This repository is a published snapshot of a separate private working repository. In that repository, a weekly
-GitHub Actions run is set up to repeat download, checks, prepare, recount and write (`docs/refresh.md`). It will start
-writing to the Google Sheet once the service-account key is added to the repository secrets. For now, the code that
-writes the sheet is run by hand.
+GitHub Actions run repeats download, checks, prepare and recount, then writes the Google Sheet (`docs/refresh.md`).
+Scheduled writes to the dashboard's sheet start on 2027-01-01.
 
 ## Data terms
 
